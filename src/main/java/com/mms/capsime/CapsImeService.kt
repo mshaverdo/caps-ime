@@ -101,7 +101,9 @@ class CapsImeService : InputMethodService() {
         val imi = imm.inputMethodList.firstOrNull { it.packageName == packageName } ?: return
         val current = imm.currentInputMethodSubtype
         val next = (0 until imi.subtypeCount).map { imi.getSubtypeAt(it) }.firstOrNull { it != current } ?: return
-        switchInputMethod(imi.id, next)
+        // Если IME выключена в системе (например, после удаления копии из Secure Folder),
+        // switchInputMethod бросает RuntimeException — не роняем из-за этого ввод.
+        runCatching { switchInputMethod(imi.id, next) }
     }
 
     // Dexnor Keyboard отдаёт Caps Lock как KEYCODE_UNKNOWN со scancode 58.
