@@ -1,0 +1,8 @@
+#!/bin/sh
+# Копирует stdin в буфер обмена устройства, где открыт терминал (OSC 52).
+# Пример: pbpaste | osc52
+# В tmux последовательность отправляет сам tmux (нужен set-clipboard on|external).
+if [ -n "$TMUX" ]; then
+    exec tmux load-buffer -w -
+fi
+printf '\033]52;c;%s\a' "$(base64 | tr -d '\n')" > /dev/tty

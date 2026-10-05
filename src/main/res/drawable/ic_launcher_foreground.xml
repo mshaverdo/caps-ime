@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Клавиша с двумя надписями: A (EN) и Я (RU). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#2E5A8F"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:pathData="M36,28 L72,28 A8,8 0 0 1 80,36 L80,72 A8,8 0 0 1 72,80 L36,80 A8,8 0 0 1 28,72 L28,36 A8,8 0 0 1 36,28 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M35,52 L42,34 L49,52 M37.8,46 L46.2,46" />
+    <path
+        android:strokeColor="#FFD54F"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M72,56 L72,74 M72,56 L65,56 A5,5 0 0 0 65,66 L72,66 M66,66 L59,74" />
+</vector>

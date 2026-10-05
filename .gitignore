@@ -1,0 +1,9 @@
+.gradle/
+.gradle-home/
+.android-home/
+build/
+local.properties
+.claude/settings.local.json
+.kotlin/
+keystore/
+tmp/
