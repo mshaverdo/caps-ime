@@ -14,7 +14,7 @@ class CapsImeService : InputMethodService() {
 
     // Поле ввода просит экранную клавиатуру, а физической нет — отдаём ввод Gboard.
     override fun onEvaluateInputViewShown(): Boolean {
-        if (!KeyboardWatcher.hasPhysicalKeyboard(this)) switchInputMethod(KeyboardWatcher.GBOARD)
+        if (!KeyboardWatcher.hasPhysicalKeyboard(this)) KeyboardWatcher.setIme(this, KeyboardWatcher.GBOARD)
         return false
     }
 

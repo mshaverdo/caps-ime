@@ -10,7 +10,8 @@ IME без экранной клавиатуры для Galaxy Tab S9+ с Blueto
 - Alt+X/C/V — вырезать/копировать/вставить. В Termius и Termux только Alt+V (вставка
   текстом, многострочная — bracketed paste); Alt+X/C там остаются `M-x`/`M-c`.
 - Alt+Backspace в Termius и Termux шлёт `ESC DEL` (`M-Backspace` у readline).
-- Клавиатура подключилась — включается Caps IME, отключилась — Gboard.
+- Клавиатура подключилась — включается Caps IME, отключилась — Gboard. Работает для
+  Bluetooth-клавиатур и обложки Book Cover Keyboard на pogo-контактах.
 
 ## Сборка
 

@@ -39,6 +39,7 @@
             <intent-filter>
                 <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
                 <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED" />
+                <action android:name="com.samsung.android.input.POGO_KEYBOARD_CHANGED" />
             </intent-filter>
         </receiver>
     </application>
