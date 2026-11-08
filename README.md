@@ -10,8 +10,15 @@ IME без экранной клавиатуры для Galaxy Tab S9+ с Blueto
 - Alt+X/C/V — вырезать/копировать/вставить. В Termius и Termux только Alt+V (вставка
   текстом, многострочная — bracketed paste); Alt+X/C там остаются `M-x`/`M-c`.
 - Alt+Backspace в Termius и Termux шлёт `ESC DEL` (`M-Backspace` у readline).
-- Клавиатура подключилась — включается Caps IME, отключилась — Gboard. Работает для
-  Bluetooth-клавиатур и обложки Book Cover Keyboard на pogo-контактах.
+- Автопереключение при подключении и отключении клавиатуры (Bluetooth-клавиатуры и обложка
+  Book Cover Keyboard на pogo-контактах). Режим выбирается на экране приложения:
+  - «Специальные возможности» — собственная служба сама переключает на Caps IME при подключении
+    клавиатуры и возвращает экранную клавиатуру при отключении;
+  - «Уведомление» — при подключении приходит уведомление, по нажатию открывается выбор клавиатуры;
+    с разрешением «Поверх других приложений» выбор открывается сразу, без нажатия;
+  - «Без автопереключения» (по умолчанию) — клавиатуры переключаете вы сами.
+  Если физической клавиатуры нет, а поле ввода просит клавиатуру, Caps IME уступает ввод
+  экранной (в режимах со службой и с уведомлением).
 
 ## Сборка
 
@@ -37,12 +44,11 @@ mkdir -p keystore && keytool -genkeypair -keystore keystore/caps.keystore -store
 adb install -r --user 0 build/outputs/apk/debug/caps-ime-debug.apk
 adb shell ime enable com.mms.capsime/.CapsImeService
 adb shell ime set com.mms.capsime/.CapsImeService
-# автопереключение клавиатур
-adb shell pm grant com.mms.capsime android.permission.WRITE_SECURE_SETTINGS
-adb shell pm grant com.mms.capsime android.permission.BLUETOOTH_CONNECT
 ```
 
-Разрешения переживают обновление и перезагрузку.
+Автопереключение выбирается на экране приложения (значок «Caps IME» в лаунчере): режим,
+включение службы специальных возможностей или разрешения для уведомлений, Bluetooth и показа
+поверх других приложений выдаются там же, через adb ничего выдавать не нужно.
 
 После обновления, если фокус был в приложении Secure Folder, система не переподключает IME:
 выйти в лаунчер и вернуться (или `adb shell ime set …` и сменить фокус).

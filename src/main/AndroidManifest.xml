@@ -1,21 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
    >
-    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Режим «Уведомление»: с ним выбор клавиатуры открывается сразу, без нажатия на уведомление. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Без этого другие клавиатуры (Gboard) скрыты от приложения: их нет в enabledInputMethodList,
+         а switchInputMethod на них падает с «Unknown id». -->
+    <queries>
+        <intent>
+            <action android:name="android.view.InputMethod" />
+        </intent>
+    </queries>
 
     <application
         android:label="Caps IME"
         android:icon="@drawable/ic_launcher"
         android:roundIcon="@drawable/ic_launcher">
         <activity android:name=".SettingsActivity"
-            android:theme="@android:style/Theme.NoDisplay"
+            android:theme="@android:style/Theme.DeviceDefault.DayNight"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".PickerActivity"
+            android:theme="@style/PickerTheme"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:exported="false" />
         <service android:name=".CapsImeService"
             android:label="Caps IME"
             android:permission="android.permission.BIND_INPUT_METHOD"
@@ -24,6 +39,15 @@
                 <action android:name="android.view.InputMethod" />
             </intent-filter>
             <meta-data android:name="android.view.im" android:resource="@xml/method" />
+        </service>
+        <service android:name=".SwitchService"
+            android:label="Caps IME"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility" />
         </service>
         <!-- Системе нужны только метаданные, сам ресивер не вызывается. -->
         <receiver android:name=".LayoutsReceiver"

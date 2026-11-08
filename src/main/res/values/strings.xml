@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_description">Меняет клавиатуру при подключении и отключении физической клавиатуры. Содержимое экрана не читает.</string>
+
+    <string name="notification_channel">Подключение клавиатуры</string>
+    <string name="notification_title">Подключена клавиатура</string>
+    <string name="notification_text">Нажмите, чтобы выбрать Caps IME</string>
+
+    <string name="mode_accessibility">Автопереключение через специальные возможности</string>
+    <string name="mode_notify">Уведомление при подключении клавиатуры</string>
+    <string name="mode_off">Без автопереключения</string>
+
+    <string name="status_service_on">Служба включена</string>
+    <string name="status_service_off">Служба выключена</string>
+    <string name="action_enable_service">Включить службу</string>
+    <string name="dialog_title">Служба специальных возможностей</string>
+    <string name="dialog_message">Служба нужна только для смены клавиатуры при подключении и отключении физической клавиатуры. Содержимое экрана она не читает и никуда не отправляет данные.</string>
+    <string name="dialog_go">Перейти в настройки</string>
+    <string name="dialog_cancel">Отмена</string>
+
+    <string name="status_permissions_ok">Все разрешения выданы</string>
+    <string name="status_missing">Не выдано: %s</string>
+    <string name="permission_notifications">уведомления</string>
+    <string name="permission_nearby">устройства поблизости (нужно только для Bluetooth-клавиатур)</string>
+    <string name="permission_overlay">поверх других приложений (выбор клавиатуры откроется сразу, без нажатия на уведомление)</string>
+    <string name="action_grant">Выдать разрешения</string>
+
+    <string name="status_off">Клавиатуры переключаете вы сами</string>
+
+    <string name="action_system_settings">Системные настройки клавиатур</string>
+</resources>

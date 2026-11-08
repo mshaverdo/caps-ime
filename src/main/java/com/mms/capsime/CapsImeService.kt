@@ -2,6 +2,7 @@ package com.mms.capsime
 
 import android.content.ClipboardManager
 import android.inputmethodservice.InputMethodService
+import android.util.Log
 import android.view.KeyCharacterMap
 import android.view.KeyEvent
 import android.view.View
@@ -12,9 +13,21 @@ class CapsImeService : InputMethodService() {
 
     override fun onCreateInputView(): View? = null
 
-    // Поле ввода просит экранную клавиатуру, а физической нет — отдаём ввод Gboard.
+    // Поле ввода просит экранную клавиатуру, а физической нет — уступаем ввод экранной клавиатуре.
     override fun onEvaluateInputViewShown(): Boolean {
-        if (!KeyboardWatcher.hasPhysicalKeyboard(this)) KeyboardWatcher.setIme(this, KeyboardWatcher.GBOARD)
+        val mode = Prefs.mode(this)
+        if ((mode == Mode.NOTIFY || mode == Mode.ACCESSIBILITY) && !KeyboardWatcher.hasPhysicalKeyboard(this)) {
+            val imm = getSystemService(InputMethodManager::class.java)
+            val id = pickScreenIme(Prefs.rememberedScreenIme(this), imm.enabledInputMethodList.map { it.id }, CAPS_IME)
+            if (id == null) {
+                imm.showInputMethodPicker()
+            } else {
+                runCatching { switchInputMethod(id) }.onFailure {
+                    Log.w("CapsIme", "switchInputMethod($id) failed", it)
+                    imm.showInputMethodPicker()
+                }
+            }
+        }
         return false
     }
 
