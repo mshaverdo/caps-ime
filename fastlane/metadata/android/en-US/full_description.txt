@@ -1,0 +1,20 @@
+Caps IME is an input method for hardware keyboards: Bluetooth keyboards, USB keyboards and cover keyboards. It shows no on-screen keyboard. When no hardware keyboard is connected, it hands typing back to your on-screen keyboard.
+
+What it does
+- Several languages per keyboard: English (US, US International, UK, Dvorak, Colemak), Russian, Spanish, German, French. You choose which languages and layouts each keyboard offers.
+- Language switching with your own hotkey: Caps Lock, a modifier key, Ctrl+Shift, Ctrl+Space and so on. You record the key by pressing it.
+- Shortcut rules per app: for example, Alt+X, Alt+C and Alt+V as cut, copy and paste, or Emacs-style shortcuts for terminals.
+- A setup wizard that works on the tablet itself, with no computer.
+
+Privacy
+Caps IME has no internet permission. It cannot send anything anywhere. It collects and shares no data. Settings stay on your device.
+
+Permissions: what each one is for
+The basic mode needs no permissions: just turn Caps IME on in the system settings. The permissions below are used only in the automatic-switching modes, and you can refuse all of them: typing and language switching keep working.
+
+- Accessibility service. Used only in the mode "Auto-switch using accessibility", which is off by default. When a keyboard you selected is connected, the service changes your default keyboard to Caps IME; when it is disconnected, it switches back. It does not read the screen or what you type. The app asks for your explicit agreement before you can turn it on. Android has no narrower way to set the default keyboard from another keyboard; the notification mode below needs no service.
+- Notifications. Used in the mode "Notification when a keyboard connects": a notification offers Caps IME when your keyboard connects. In the accessibility mode it can show a notice if switching failed (the app does not ask for this permission in that mode).
+- Nearby devices. Used to tell Bluetooth keyboards from headphones and watches, and to list paired keyboards, in both automatic-switching modes.
+- Display over other apps. Optional. In the notification mode it opens the keyboard picker at once, without tapping the notification. Without it you tap the notification.
+
+Caps IME is free software under the Apache License 2.0.

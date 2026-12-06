@@ -11,8 +11,6 @@ import android.view.inputmethod.InputMethodManager
 // Служба специальных возможностей нужна только ради softKeyboardController.switchToInputMethod:
 // события экрана она не читает.
 class SwitchService : AccessibilityService() {
-    private var lastHasKeyboard: Boolean? = null
-
     private val listener = object : InputManager.InputDeviceListener {
         override fun onInputDeviceAdded(deviceId: Int) = sync()
         override fun onInputDeviceRemoved(deviceId: Int) = sync()
@@ -21,7 +19,6 @@ class SwitchService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
-        lastHasKeyboard = null
         getSystemService(InputManager::class.java).registerInputDeviceListener(listener, Handler(Looper.getMainLooper()))
         sync()
     }
@@ -46,23 +43,23 @@ class SwitchService : AccessibilityService() {
 
     private fun sync() {
         if (Prefs.mode(this) != Mode.ACCESSIBILITY) return
-        val has = KeyboardWatcher.hasPhysicalKeyboard(this)
-        if (has == lastHasKeyboard) return
-        lastHasKeyboard = has
-        val current = Prefs.currentIme(this)
-        if (has) {
-            if (current != CAPS_IME) {
+        when (Devices.evaluate(this).action) {
+            SwitchAction.ENABLE -> {
                 Prefs.rememberCurrentScreenIme(this)
-                switchTo(CAPS_IME)
+                // Отказ системы заменяем уведомлением режима уведомления.
+                if (!switchTo(CAPS_IME)) KeyboardWatcher.showNotification(this)
             }
-        } else if (current == CAPS_IME) {
-            val enabled = getSystemService(InputMethodManager::class.java).enabledInputMethodList.map { it.id }
-            pickScreenIme(Prefs.rememberedScreenIme(this), enabled, CAPS_IME)?.let { switchTo(it) }
+            SwitchAction.RESTORE -> {
+                val enabled = getSystemService(InputMethodManager::class.java).enabledInputMethodList.map { it.id }
+                pickScreenIme(Prefs.rememberedScreenIme(this), enabled, CAPS_IME)?.let { switchTo(it) }
+            }
+            SwitchAction.NONE -> {}
         }
     }
 
-    private fun switchTo(id: String) {
+    private fun switchTo(id: String): Boolean {
         val ok = softKeyboardController.switchToInputMethod(id)
         Log.i("CapsIme", "switchToInputMethod($id) = $ok")
+        return ok
     }
 }

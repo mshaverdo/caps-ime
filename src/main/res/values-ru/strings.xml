@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_description">Меняет клавиатуру по умолчанию при подключении и отключении выбранной вами клавиатуры. Не читает экран и то, что вы печатаете.</string>
+
+    <string name="notification_channel">Подключение клавиатуры</string>
+    <string name="notification_title">Подключена клавиатура</string>
+    <string name="notification_text">Нажмите, чтобы выбрать Caps IME</string>
+
+    <string name="mode_accessibility">Автопереключение через специальные возможности</string>
+    <string name="mode_notify">Уведомление при подключении клавиатуры</string>
+    <string name="mode_off">Без автопереключения</string>
+
+    <string name="status_service_on">Служба включена</string>
+    <string name="status_service_off">Служба выключена</string>
+    <string name="action_enable_service">Включить службу</string>
+    <string name="dialog_title">Служба специальных возможностей</string>
+    <string name="dialog_message">Caps IME использует службу специальных возможностей Android, чтобы менять клавиатуру по умолчанию: при подключении выбранной вами клавиатуры включать Caps IME, при её отключении — возвращать клавиатуру, которой вы пользовались до этого. Служба узнаёт о подключении и отключении клавиатур, их названия и идентификаторы устройств Android. Содержимое экрана и то, что вы печатаете, она не получает. Приложение хранит на устройстве названия виденных клавиатур, выбранные вами клавиатуры и прежнюю клавиатуру и ничего никуда не отправляет: у него нет доступа к Интернету.</string>
+    <string name="dialog_go">Согласен</string>
+    <string name="dialog_cancel">Не сейчас</string>
+
+    <string name="status_permissions_ok">Все разрешения выданы</string>
+    <string name="status_missing">Не выдано: %s</string>
+    <string name="permission_notifications">уведомления</string>
+    <string name="permission_nearby">устройства поблизости (нужно только для Bluetooth-клавиатур)</string>
+    <string name="permission_overlay">поверх других приложений (выбор клавиатуры откроется сразу, без нажатия на уведомление)</string>
+    <string name="action_grant">Выдать разрешения</string>
+
+    <string name="status_off">Клавиатуры переключаете вы сами</string>
+
+    <string name="status_caps_disabled">Caps IME выключена в системных настройках</string>
+
+    <string name="devices_title">Устройства</string>
+    <string name="devices_auto">Включать автоматически</string>
+    <string name="device_connected">подключена</string>
+    <string name="device_disconnected">не подключена</string>
+    <string name="device_paired">спарена, ещё не подключалась</string>
+    <string name="device_paired_hint">Включите клавиатуру один раз</string>
+    <string name="devices_need_nearby">Чтобы показать спаренные Bluetooth-клавиатуры, нужно разрешение «Устройства поблизости»</string>
+    <string name="devices_grant_nearby">Выдать разрешение</string>
+
+    <string name="action_system_settings">Системные настройки клавиатур</string>
+    <string name="wizard_open">Мастер настройки</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+
+    <string name="subtype_ru_typewriter">Русский (машинопись)</string>
+    <string name="subtype_ru_phonetic">Русский (фонетическая)</string>
+    <string name="layout_ru_typewriter">Caps IME Русский (машинопись)</string>
+    <string name="layout_ru_phonetic">Caps IME Русский (фонетическая)</string>
+
+    <string name="variant_en_us">США</string>
+    <string name="variant_en_us_intl">США, международная</string>
+    <string name="variant_en_gb">Великобритания</string>
+    <string name="variant_ru_typewriter">машинопись</string>
+    <string name="variant_ru_phonetic">фонетическая</string>
+    <string name="variant_es_es">Испания</string>
+    <string name="variant_es_419">Латинская Америка</string>
+
+    <string name="languages_title">Языки: %s</string>
+    <string name="languages_hint">Нажмите и удерживайте строку, чтобы перетащить. Переключение Caps Lock идёт сверху вниз.</string>
+    <string name="languages_default">По умолчанию</string>
+    <string name="languages_remove">Удалить</string>
+    <string name="languages_add">Добавить язык</string>
+    <string name="languages_pick_language">Язык</string>
+    <string name="languages_pick_variant">Вариант</string>
+    <string name="action_languages">Языки</string>
+
+    <string name="indicator_switch">Показывать текущий язык</string>
+
+    <string name="hotkeys_title">Горячие клавиши</string>
+    <string name="hotkeys_add">Добавить</string>
+    <string name="hotkeys_remove">Удалить</string>
+    <string name="hotkeys_none">Биндов нет: ни одна клавиша язык не переключает</string>
+    <string name="hotkeys_shift_caps">Shift+Caps Lock — исходная функция Caps Lock</string>
+    <string name="action_next">Следующий вариант</string>
+    <string name="action_prev">Предыдущий вариант</string>
+    <string name="action_variant">Вариант: %s</string>
+
+    <string name="key_left">Левый %s</string>
+    <string name="key_right">Правый %s</string>
+    <string name="key_globe">Глобус</string>
+    <string name="key_unknown">Клавиша, scancode %d</string>
+
+    <string name="recorder_title">Новый бинд</string>
+    <string name="recorder_prompt">Нажмите клавишу или комбинацию</string>
+    <string name="recorder_hint">Клавишу, которую система не передаёт приложениям, записать нельзя: экран её не увидит.</string>
+    <string name="recorder_action">Действие: %s</string>
+    <string name="recorder_save">Сохранить</string>
+    <string name="recorder_retry">Повторить</string>
+    <string name="recorder_cancel">Отмена</string>
+    <string name="recorder_occupied">Комбинация уже назначена: «%s». Сохранение заменит прежний бинд.</string>
+    <string name="sc_open">Правила сочетаний</string>
+    <string name="sc_title">Правила сочетаний</string>
+    <string name="sc_add">Добавить правило</string>
+    <string name="sc_none">Правил нет</string>
+    <string name="sc_all_apps">Все приложения</string>
+    <string name="sc_edit_title">Правило</string>
+    <string name="sc_app">Приложение: %s</string>
+    <string name="sc_source">Сочетание: %s</string>
+    <string name="sc_target">Нажатия: %s</string>
+    <string name="sc_source_title">Запись сочетания</string>
+    <string name="sc_target_title">Запись нажатий</string>
+    <string name="sc_done">Готово</string>
+    <string name="sc_save_anyway">Сохранить</string>
+    <string name="sc_shadowed">Это сочетание назначено горячей клавишей языка: она сработает раньше, правило не сработает.</string>
+    <string name="sc_action_send">Отправить нажатия</string>
+    <string name="sc_action_cut">Вырезать</string>
+    <string name="sc_action_copy">Копировать</string>
+    <string name="sc_action_paste">Вставить</string>
+    <string name="sc_action_paste_typed">Вставить текстом</string>
+    <string name="sc_action_skip">Не применять общее правило</string>
+    <string name="conflict_system">Занято системой: сочетания с Win, «глобус» и Alt+Tab обычно обрабатывает Android.</string>
+    <string name="conflict_caps_original">Shift+Caps Lock включает замок регистра (настройка «исходная функция Caps Lock»).</string>
+    <string name="conflict_app_ctrl_letter">Ctrl+буква: копирование, вставка, вкладки в приложениях и управляющие символы в терминале.</string>
+    <string name="conflict_browser_tabs">Ctrl+Tab и Ctrl+1…9 переключают вкладки браузера.</string>
+    <string name="conflict_space_combo">Ctrl+Space и Shift+Space: автодополнение, emacs set-mark, прокрутка в браузере.</string>
+    <string name="conflict_alt_letter">Alt+буква: Meta-сочетания emacs; Alt+X/C/V заняты буфером обмена Caps IME.</string>
+    <string name="conflict_function_key">F1–F12 используются приложениями.</string>
+    <string name="conflict_typing">Обычная клавиша набора: бинд не даст её набирать.</string>
+
+    <string name="wizard_progress">Шаг %1$d из %2$d</string>
+    <string name="wizard_back">Назад</string>
+    <string name="wizard_next">Далее</string>
+    <string name="wizard_skip">Пропустить</string>
+    <string name="wizard_finish">Готово</string>
+    <string name="wizard_input_title">Включите способ ввода</string>
+    <string name="wizard_input_body">Caps IME — клавиатура для физических клавиатур. Включите её в системных настройках, в списке клавиатур.</string>
+    <string name="wizard_no_internet">У Caps IME нет доступа к Интернету.</string>
+    <string name="wizard_open_ime_settings">Открыть настройки клавиатур</string>
+    <string name="wizard_caps_on">Caps IME включена</string>
+    <string name="wizard_caps_off">Caps IME выключена</string>
+    <string name="wizard_layouts_title">Языки и раскладки</string>
+    <string name="wizard_layouts_body">Выберите языки и раскладки для каждой физической клавиатуры, которой вы пользуетесь.</string>
+    <string name="wizard_pick_languages">Языки: %s</string>
+    <string name="wizard_connect_keyboard">Подключите физическую клавиатуру, чтобы настроить её языки. Этот шаг можно пропустить и сделать позже.</string>
+    <string name="wizard_hotkeys_title">Переключение языка</string>
+    <string name="wizard_hotkeys_body">По умолчанию Caps Lock переключает на следующий язык. Можно записать другую клавишу или комбинацию.</string>
+    <string name="wizard_add_hotkey">Записать клавишу</string>
+    <string name="wizard_check_title">Проверка</string>
+    <string name="wizard_check_body">Напечатайте что-нибудь в поле ниже, затем нажмите клавишу переключения языка.</string>
+    <string name="wizard_check_hint">Печатайте здесь</string>
+    <string name="wizard_caps_current">Текущая клавиатура — Caps IME</string>
+    <string name="wizard_caps_not_current">Текущая клавиатура — другая</string>
+    <string name="wizard_choose_keyboard">Выбрать клавиатуру</string>
+    <string name="wizard_check_need_keyboard">Подключите физическую клавиатуру, чтобы печатать.</string>
+</resources>

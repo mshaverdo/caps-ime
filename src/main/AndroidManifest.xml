@@ -26,6 +26,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".OnboardingActivity"
+            android:theme="@android:style/Theme.DeviceDefault.DayNight"
+            android:exported="false" />
+        <activity android:name=".LanguagesActivity"
+            android:theme="@android:style/Theme.DeviceDefault.DayNight"
+            android:exported="false" />
+        <activity android:name=".BindRecorderActivity"
+            android:theme="@android:style/Theme.DeviceDefault.DayNight"
+            android:exported="false" />
+        <activity android:name=".ShortcutsActivity"
+            android:theme="@android:style/Theme.DeviceDefault.DayNight"
+            android:exported="false" />
         <activity android:name=".PickerActivity"
             android:theme="@style/PickerTheme"
             android:taskAffinity=""

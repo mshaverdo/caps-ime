@@ -3,6 +3,8 @@
     android:settingsActivity="com.mms.capsime.SettingsActivity"
     android:supportsSwitchingToNextInputMethod="true">
     <subtype
+        android:label="@string/subtype_en_us"
+        android:subtypeId="1802354150"
         android:languageTag="en-US"
         android:imeSubtypeLocale="en_US"
         android:imeSubtypeMode="keyboard"
@@ -10,9 +12,90 @@
         android:physicalKeyboardHintLanguageTag="en-US"
         android:physicalKeyboardHintLayoutType="qwerty" />
     <subtype
+        android:label="@string/subtype_en_us_intl"
+        android:subtypeId="1002"
+        android:languageTag="en-US"
+        android:imeSubtypeLocale="en_US"
+        android:imeSubtypeMode="keyboard"
+        android:physicalKeyboardHintLanguageTag="en-US"
+        android:physicalKeyboardHintLayoutType="extended" />
+    <subtype
+        android:label="@string/subtype_en_gb"
+        android:subtypeId="1003"
+        android:languageTag="en-GB"
+        android:imeSubtypeLocale="en_GB"
+        android:imeSubtypeMode="keyboard"
+        android:physicalKeyboardHintLanguageTag="en-GB"
+        android:physicalKeyboardHintLayoutType="qwerty" />
+    <subtype
+        android:label="@string/subtype_en_us_dvorak"
+        android:subtypeId="1004"
+        android:languageTag="en-US"
+        android:imeSubtypeLocale="en_US"
+        android:imeSubtypeMode="keyboard"
+        android:physicalKeyboardHintLanguageTag="en-US"
+        android:physicalKeyboardHintLayoutType="dvorak" />
+    <subtype
+        android:label="@string/subtype_en_us_colemak"
+        android:subtypeId="1005"
+        android:languageTag="en-US"
+        android:imeSubtypeLocale="en_US"
+        android:imeSubtypeMode="keyboard"
+        android:physicalKeyboardHintLanguageTag="en-US"
+        android:physicalKeyboardHintLayoutType="colemak" />
+    <subtype
+        android:label="@string/subtype_ru"
+        android:subtypeId="-988987343"
         android:languageTag="ru-RU"
         android:imeSubtypeLocale="ru_RU"
         android:imeSubtypeMode="keyboard"
         android:overridesImplicitlyEnabledSubtype="true"
         android:physicalKeyboardHintLanguageTag="ru-Cyrl" />
+    <subtype
+        android:label="@string/subtype_ru_typewriter"
+        android:subtypeId="1102"
+        android:languageTag="ru-RU"
+        android:imeSubtypeLocale="ru_RU"
+        android:imeSubtypeMode="keyboard"
+        android:physicalKeyboardHintLanguageTag="ru-RU" />
+    <subtype
+        android:label="@string/subtype_ru_phonetic"
+        android:subtypeId="1103"
+        android:languageTag="ru-RU"
+        android:imeSubtypeLocale="ru_RU"
+        android:imeSubtypeMode="keyboard"
+        android:physicalKeyboardHintLanguageTag="ru-RU"
+        android:physicalKeyboardHintLayoutType="qwerty" />
+    <subtype
+        android:label="@string/subtype_es_es"
+        android:subtypeId="1201"
+        android:languageTag="es-ES"
+        android:imeSubtypeLocale="es_ES"
+        android:imeSubtypeMode="keyboard"
+        android:physicalKeyboardHintLanguageTag="es-ES"
+        android:physicalKeyboardHintLayoutType="qwerty" />
+    <subtype
+        android:label="@string/subtype_es_419"
+        android:subtypeId="1202"
+        android:languageTag="es-419"
+        android:imeSubtypeLocale="es_419"
+        android:imeSubtypeMode="keyboard"
+        android:physicalKeyboardHintLanguageTag="es-419"
+        android:physicalKeyboardHintLayoutType="qwerty" />
+    <subtype
+        android:label="@string/subtype_de"
+        android:subtypeId="1301"
+        android:languageTag="de-DE"
+        android:imeSubtypeLocale="de_DE"
+        android:imeSubtypeMode="keyboard"
+        android:physicalKeyboardHintLanguageTag="de"
+        android:physicalKeyboardHintLayoutType="qwertz" />
+    <subtype
+        android:label="@string/subtype_fr"
+        android:subtypeId="1401"
+        android:languageTag="fr-FR"
+        android:imeSubtypeLocale="fr_FR"
+        android:imeSubtypeMode="keyboard"
+        android:physicalKeyboardHintLanguageTag="fr-FR"
+        android:physicalKeyboardHintLayoutType="azerty" />
 </input-method>

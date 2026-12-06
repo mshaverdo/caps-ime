@@ -2,13 +2,72 @@
 <keyboard-layouts xmlns:android="http://schemas.android.com/apk/res/android">
     <keyboard-layout
         android:name="caps_english_us"
-        android:label="Caps IME English (US)"
+        android:label="@string/layout_en_us"
         android:keyboardLayout="@raw/keyboard_layout_english_us"
         android:keyboardLocale="en-Latn,en-Latn-US"
         android:keyboardLayoutType="qwerty" />
     <keyboard-layout
+        android:name="caps_english_us_intl"
+        android:label="@string/layout_en_us_intl"
+        android:keyboardLayout="@raw/keyboard_layout_english_us_intl"
+        android:keyboardLocale="en-Latn-US"
+        android:keyboardLayoutType="extended" />
+    <keyboard-layout
+        android:name="caps_english_uk"
+        android:label="@string/layout_en_gb"
+        android:keyboardLayout="@raw/keyboard_layout_english_uk"
+        android:keyboardLocale="en-Latn-GB"
+        android:keyboardLayoutType="qwerty" />
+    <keyboard-layout
+        android:name="caps_english_us_dvorak"
+        android:label="@string/layout_en_us_dvorak"
+        android:keyboardLayout="@raw/keyboard_layout_english_us_dvorak"
+        android:keyboardLocale="en-Latn-US"
+        android:keyboardLayoutType="dvorak" />
+    <keyboard-layout
+        android:name="caps_english_us_colemak"
+        android:label="@string/layout_en_us_colemak"
+        android:keyboardLayout="@raw/keyboard_layout_english_us_colemak"
+        android:keyboardLocale="en-Latn-US"
+        android:keyboardLayoutType="colemak" />
+    <keyboard-layout
         android:name="caps_russian"
-        android:label="Caps IME Russian"
+        android:label="@string/layout_ru"
         android:keyboardLayout="@raw/keyboard_layout_russian"
         android:keyboardLocale="ru-Cyrl" />
+    <keyboard-layout
+        android:name="caps_russian_typewriter"
+        android:label="@string/layout_ru_typewriter"
+        android:keyboardLayout="@raw/keyboard_layout_russian_typewriter"
+        android:keyboardLocale="ru-Cyrl-RU" />
+    <keyboard-layout
+        android:name="caps_russian_phonetic"
+        android:label="@string/layout_ru_phonetic"
+        android:keyboardLayout="@raw/keyboard_layout_russian_phonetic"
+        android:keyboardLocale="ru-Cyrl-RU"
+        android:keyboardLayoutType="qwerty" />
+    <keyboard-layout
+        android:name="caps_spanish"
+        android:label="@string/layout_es_es"
+        android:keyboardLayout="@raw/keyboard_layout_spanish"
+        android:keyboardLocale="es-Latn-ES"
+        android:keyboardLayoutType="qwerty" />
+    <keyboard-layout
+        android:name="caps_spanish_latin"
+        android:label="@string/layout_es_419"
+        android:keyboardLayout="@raw/keyboard_layout_spanish_latin"
+        android:keyboardLocale="es-Latn-419"
+        android:keyboardLayoutType="qwerty" />
+    <keyboard-layout
+        android:name="caps_german"
+        android:label="@string/layout_de"
+        android:keyboardLayout="@raw/keyboard_layout_german"
+        android:keyboardLocale="de-Latn"
+        android:keyboardLayoutType="qwertz" />
+    <keyboard-layout
+        android:name="caps_french"
+        android:label="@string/layout_fr"
+        android:keyboardLayout="@raw/keyboard_layout_french"
+        android:keyboardLocale="fr-Latn-FR"
+        android:keyboardLayoutType="azerty" />
 </keyboard-layouts>

@@ -1,0 +1,20 @@
+Caps IME es un método de entrada para teclados físicos: Bluetooth, USB y fundas con teclado. No muestra teclado en pantalla. Cuando no hay un teclado físico conectado, devuelve la escritura a tu teclado en pantalla.
+
+Qué hace
+- Varios idiomas por teclado: English (US, US International, UK, Dvorak, Colemak), ruso, español, alemán, francés. Tú eliges los idiomas y las distribuciones que ofrece cada teclado.
+- Cambio de idioma con tu propia tecla: Caps Lock, una tecla modificadora, Ctrl+Mayús, Ctrl+Espacio, etc. La tecla se graba pulsándola.
+- Reglas de atajos por aplicación: por ejemplo, Alt+X, Alt+C y Alt+V como cortar, copiar y pegar, o atajos de estilo Emacs para terminales.
+- Un asistente de configuración que funciona en la propia tableta, sin ordenador.
+
+Privacidad
+Caps IME no tiene permiso de acceso a Internet. No puede enviar nada a ninguna parte. No recopila ni comparte datos. Los ajustes se quedan en tu dispositivo.
+
+Permisos: para qué sirve cada uno
+El modo básico no necesita permisos: basta con activar Caps IME en los ajustes del sistema. Los permisos siguientes se usan solo en los modos de cambio automático y puedes rechazar cualquiera: escribir y cambiar de idioma siguen funcionando.
+
+- Servicio de accesibilidad. Se usa solo en el modo «Cambio automático mediante accesibilidad», desactivado de forma predeterminada. Cuando se conecta un teclado que elegiste, el servicio cambia el teclado predeterminado a Caps IME; cuando se desconecta, vuelve al anterior. No lee la pantalla ni lo que escribes. La aplicación pide tu aceptación expresa antes de que puedas activarlo. Android no ofrece un modo más limitado de cambiar el teclado predeterminado desde otro teclado; el modo de notificación de abajo no necesita el servicio.
+- Notificaciones. Se usan en el modo «Notificación al conectar un teclado»: una notificación ofrece Caps IME cuando se conecta tu teclado. En el modo de accesibilidad pueden mostrar un aviso si el cambio falló (en ese modo la aplicación no pide este permiso).
+- Dispositivos cercanos. Sirve para distinguir los teclados Bluetooth de auriculares y relojes, y para mostrar los teclados vinculados, en los dos modos de cambio automático.
+- Mostrar sobre otras apps. Opcional. En el modo de notificación abre el selector de teclado al instante, sin tocar la notificación. Sin este permiso, tocas la notificación.
+
+Caps IME es software libre con licencia Apache 2.0.

@@ -1,22 +1,100 @@
 package com.mms.capsime
 
 import android.content.ClipboardManager
+import android.content.SharedPreferences
 import android.inputmethodservice.InputMethodService
+import android.os.SystemClock
+import android.hardware.input.InputManager
 import android.util.Log
+import android.view.InputDevice
 import android.view.KeyCharacterMap
 import android.view.KeyEvent
 import android.view.View
+import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
+import android.view.inputmethod.InputMethodSubtype
 
 class CapsImeService : InputMethodService() {
+
+    // Первый onStartInput после создания службы: до него switchInputMethod система игнорирует.
+    private var startedOnce = false
+
+    private val deviceListener = object : InputManager.InputDeviceListener {
+        override fun onInputDeviceAdded(deviceId: Int) {
+            val d = InputDevice.getDevice(deviceId) ?: return
+            if (isKeyboard(Devices.snapshot(d)) && Prefs.currentIme(this@CapsImeService) == CAPS_IME) {
+                switchToVariant(Prefs.layoutSet(this@CapsImeService, d.descriptor).default)
+            }
+        }
+
+        override fun onInputDeviceRemoved(deviceId: Int) {}
+        override fun onInputDeviceChanged(deviceId: Int) {}
+    }
+
+    private val machine = HotkeyMachine()
+
+    // Копия биндов в памяти: путь нажатия не читает диск. Обновляется по изменению настроек.
+    @Volatile private var binds: List<Bind> = DEFAULT_BINDS
+    @Volatile private var shiftCapsOriginal = true
+    @Volatile private var rules: RuleTable = buildTable(DEFAULT_RULES)
+    // Клавиши, нажатие которых сработало правилом: их отпускание поглощается независимо от модификаторов.
+    private val ruleKeys = HashSet<Int>()
+    private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> loadBinds() }
+
+    private fun loadBinds() {
+        binds = Prefs.binds(this)
+        shiftCapsOriginal = Prefs.shiftCapsOriginal(this)
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        loadBinds()
+        Prefs.listen(this, prefsListener)
+        syncEnabledSubtypes(this)
+        getSystemService(InputManager::class.java).registerInputDeviceListener(deviceListener, null)
+    }
+
+    override fun onDestroy() {
+        Prefs.unlisten(this, prefsListener)
+        getSystemService(InputManager::class.java).unregisterInputDeviceListener(deviceListener)
+        super.onDestroy()
+    }
+
+    override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
+        super.onStartInput(attribute, restarting)
+        machine.resetSession()
+        // Правки правил действуют со следующего входа в поле ввода (design.md, решение 10).
+        rules = buildTable(Prefs.rules(this))
+        attribute?.packageName?.takeIf { it != packageName }?.let { Prefs.addSeenPackage(this, it) }
+        if (!startedOnce) {
+            startedOnce = true
+            val keyboards = Devices.keyboards(this)
+            if (keyboards.size == 1) switchToVariant(Prefs.layoutSet(this, keyboards[0].descriptor).default)
+        }
+        updateIndicator(getSystemService(InputMethodManager::class.java).currentInputMethodSubtype)
+    }
+
+    override fun onCurrentInputMethodSubtypeChanged(newSubtype: InputMethodSubtype?) {
+        super.onCurrentInputMethodSubtypeChanged(newSubtype)
+        updateIndicator(newSubtype)
+    }
+
+    // Значок кода языка в строке состояния; язык берётся из каталога по хэшу сабтайпа.
+    private fun updateIndicator(subtype: InputMethodSubtype?) {
+        val lang = subtype?.let { Catalog.bySubtypeHash(it.hashCode()) }?.lang
+        runCatching {
+            if (lang == null || !Prefs.indicator(this)) hideStatusIcon() else showStatusIcon(Catalog.languageIcon(lang))
+        }
+    }
 
     override fun onCreateInputView(): View? = null
 
     // Поле ввода просит экранную клавиатуру, а физической нет — уступаем ввод экранной клавиатуре.
     override fun onEvaluateInputViewShown(): Boolean {
+        Devices.register(this)
         val mode = Prefs.mode(this)
-        if ((mode == Mode.NOTIFY || mode == Mode.ACCESSIBILITY) && !KeyboardWatcher.hasPhysicalKeyboard(this)) {
+        if ((mode == Mode.NOTIFY || mode == Mode.ACCESSIBILITY) && !Devices.hasKeyboard(this)) {
             val imm = getSystemService(InputMethodManager::class.java)
             val id = pickScreenIme(Prefs.rememberedScreenIme(this), imm.enabledInputMethodList.map { it.id }, CAPS_IME)
             if (id == null) {
@@ -32,44 +110,54 @@ class CapsImeService : InputMethodService() {
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        if (!isCapsLock(event)) return remapShortcut(event)
-        toggleSubtype()
-        return true
+        // ВРЕМЕННО (tasks.md 1.1): убрать в 1.7 после проверок владельца.
+        Log.d("CapsImeKeys", "down key=$keyCode scan=${event.scanCode} meta=${Integer.toHexString(event.metaState)} rep=${event.repeatCount} dev=${event.deviceId}")
+        return handleKey(event, true)
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
-        return isCapsLock(event) || remapShortcut(event)
+        // ВРЕМЕННО (tasks.md 1.1): убрать в 1.7 после проверок владельца.
+        Log.d("CapsImeKeys", "up key=$keyCode scan=${event.scanCode} meta=${Integer.toHexString(event.metaState)} rep=${event.repeatCount} dev=${event.deviceId}")
+        return handleKey(event, false)
     }
 
-    // Сочетания с Ctrl/Alt для emacs-биндингов в терминале.
+    // Защита и замер обёрнуты вокруг всего: автомат биндов, затем remapShortcut для непоглощённого.
+    private fun handleKey(event: KeyEvent, down: Boolean): Boolean = guardedKey(
+        handler = {
+            if (RecorderState.active) {
+                false
+            } else {
+                val step = machine.feed(KeyIn(down, event.keyCode, event.scanCode, event.metaState, event.repeatCount)) {
+                    resolveTrigger(binds, it, shiftCapsOriginal)
+                }
+                step.verdict?.action?.let { perform(it, event.deviceId) }
+                step.consume || remapShortcut(event)
+            }
+        },
+        reset = { machine.reset() },
+        warn = { msg, t -> Log.w("CapsIme", msg, t) },
+    )
+
+    // Правила сочетаний (Alt+X/C/V, Alt+Backspace и пользовательские), затем Ctrl/Alt в RU латиницей.
     private fun remapShortcut(e: KeyEvent): Boolean {
-        if (!e.isCtrlPressed && !e.isAltPressed || KeyEvent.isModifierKey(e.keyCode)) return false
+        if (KeyEvent.isModifierKey(e.keyCode)) return false
         val ic = currentInputConnection ?: return false
 
-        val terminal = currentInputEditorInfo?.packageName in TERMINALS
+        // Отпускание клавиши, нажатие которой сработало правилом, поглощается независимо от модификаторов.
+        if (e.action == KeyEvent.ACTION_UP && ruleKeys.remove(e.keyCode)) return true
 
-        // Alt+X/C/V — буфер обмена вместо M-x/M-c/M-v, тем же путём, что пункты контекстного меню.
-        // В терминале только Alt+V: Termius команды меню от IME игнорирует, вставляем текст сами,
-        // а M-x/M-c там нужнее.
-        val clipAction = CLIPBOARD[e.keyCode]
-        // IME живёт в основном профиле, поэтому в Secure Folder вставляется буфер основного профиля.
-        val clipHere = !terminal || clipAction == android.R.id.paste
-        if (clipAction != null && clipHere && e.isAltPressed && !e.isCtrlPressed && !e.isMetaPressed) {
-            if (e.action == KeyEvent.ACTION_DOWN && e.repeatCount == 0) {
-                if (terminal) pasteAsTyped(ic)
-                else ic.performContextMenuAction(clipAction)
-            }
+        // В полях самого Caps IME и в поле пароля правил нет.
+        val info = currentInputEditorInfo
+        val skipRules = info == null || info.packageName == packageName || isPasswordInput(info.inputType)
+        val rule = if (skipRules || e.action != KeyEvent.ACTION_DOWN) null
+        else pickRule(rules, info?.packageName, Combo(modsOf(e.metaState), e.keyCode))
+        if (rule != null) {
+            ruleKeys.add(e.keyCode)
+            runRule(ic, rule, e.repeatCount)
             return true
         }
 
-        // M-Backspace: Termius не шлёт ESC DEL сам, readline ждёт именно его.
-        if (e.keyCode == KeyEvent.KEYCODE_DEL && e.isAltPressed && !e.isCtrlPressed && terminal) {
-            if (e.action == KeyEvent.ACTION_DOWN) {
-                tap(ic, KeyEvent.KEYCODE_ESCAPE)
-                tap(ic, KeyEvent.KEYCODE_DEL)
-            }
-            return true
-        }
+        if (!e.isCtrlPressed && !e.isAltPressed) return false
 
         // В RU символ клавиши кириллический, и C-ф вместо C-a терминал не понимает.
         // Пересылаем событие от виртуальной клавиатуры: её раскладка латинская.
@@ -83,6 +171,32 @@ class CapsImeService : InputMethodService() {
             )
         )
         return true
+    }
+
+    // «Отправить нажатия» — на каждое нажатие с автоповтором, остальное — на первое.
+    private fun runRule(ic: InputConnection, rule: Rule, repeat: Int) {
+        if (rule.action == ShortcutAction.SEND_KEYS) {
+            for (t in rule.targets) sendCombo(ic, t)
+            return
+        }
+        if (repeat > 0) return
+        when (rule.action) {
+            // IME живёт в основном профиле, поэтому в Secure Folder вставляется буфер основного профиля.
+            ShortcutAction.CUT -> ic.performContextMenuAction(android.R.id.cut)
+            ShortcutAction.COPY -> ic.performContextMenuAction(android.R.id.copy)
+            ShortcutAction.PASTE -> ic.performContextMenuAction(android.R.id.paste)
+            ShortcutAction.PASTE_TYPED -> pasteAsTyped(ic)
+            else -> {}
+        }
+    }
+
+    // Событие от виртуальной клавиатуры (латинская раскладка), модификаторы — в metaState.
+    private fun sendCombo(ic: InputConnection, c: Combo) {
+        val now = SystemClock.uptimeMillis()
+        val meta = metaOf(c.mods)
+        for (action in intArrayOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP)) {
+            ic.sendKeyEvent(KeyEvent(now, now, action, c.keyCode, 0, meta, KeyCharacterMap.VIRTUAL_KEYBOARD, 0))
+        }
     }
 
     private fun pasteAsTyped(ic: InputConnection) {
@@ -109,27 +223,23 @@ class CapsImeService : InputMethodService() {
     }
 
     // switchToNextInputMethod на One UI 8 возвращает false, поэтому переключаем сабтайп сами.
-    private fun toggleSubtype() {
+    // Действует на набор клавиатуры, с которой пришло нажатие; неизвестное устройство — набор по умолчанию.
+    private fun perform(action: BindAction, deviceId: Int) {
         val imm = getSystemService(InputMethodManager::class.java)
+        val set = Prefs.layoutSet(this, InputDevice.getDevice(deviceId)?.descriptor).variants
+        val current = imm.currentInputMethodSubtype?.let { Catalog.bySubtypeHash(it.hashCode()) }?.id
+        targetVariant(action, set, current)?.let { switchToVariant(it) }
+    }
+
+    private fun switchToVariant(id: String) {
+        val variant = Catalog.byId(id) ?: return
+        val imm = getSystemService(InputMethodManager::class.java)
+        if (imm.currentInputMethodSubtype?.hashCode() == variant.subtypeId) return
         val imi = imm.inputMethodList.firstOrNull { it.packageName == packageName } ?: return
-        val current = imm.currentInputMethodSubtype
-        val next = (0 until imi.subtypeCount).map { imi.getSubtypeAt(it) }.firstOrNull { it != current } ?: return
+        val subtype = (0 until imi.subtypeCount).map { imi.getSubtypeAt(it) }.firstOrNull { it.hashCode() == variant.subtypeId } ?: return
         // Если IME выключена в системе (например, после удаления копии из Secure Folder),
         // switchInputMethod бросает RuntimeException — не роняем из-за этого ввод.
-        runCatching { switchInputMethod(imi.id, next) }
+        runCatching { switchInputMethod(imi.id, subtype) }
     }
 
-    // Dexnor Keyboard отдаёт Caps Lock как KEYCODE_UNKNOWN со scancode 58.
-    private fun isCapsLock(e: KeyEvent): Boolean =
-        e.keyCode == KeyEvent.KEYCODE_CAPS_LOCK || e.scanCode == SCAN_CAPS_LOCK
-
-    private companion object {
-        const val SCAN_CAPS_LOCK = 58
-        val CLIPBOARD = mapOf(
-            KeyEvent.KEYCODE_X to android.R.id.cut,
-            KeyEvent.KEYCODE_C to android.R.id.copy,
-            KeyEvent.KEYCODE_V to android.R.id.paste,
-        )
-        val TERMINALS = setOf("com.server.auditor.ssh.client", "com.termux")
-    }
 }

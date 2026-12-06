@@ -1,31 +1,180 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_description">Меняет клавиатуру при подключении и отключении физической клавиатуры. Содержимое экрана не читает.</string>
+    <string name="accessibility_description">Switches your default keyboard when a keyboard you selected is connected or disconnected. Does not read the screen or what you type.</string>
 
-    <string name="notification_channel">Подключение клавиатуры</string>
-    <string name="notification_title">Подключена клавиатура</string>
-    <string name="notification_text">Нажмите, чтобы выбрать Caps IME</string>
+    <string name="notification_channel">Keyboard connection</string>
+    <string name="notification_title">Keyboard connected</string>
+    <string name="notification_text">Tap to choose Caps IME</string>
 
-    <string name="mode_accessibility">Автопереключение через специальные возможности</string>
-    <string name="mode_notify">Уведомление при подключении клавиатуры</string>
-    <string name="mode_off">Без автопереключения</string>
+    <string name="mode_accessibility">Auto-switch using accessibility</string>
+    <string name="mode_notify">Notification when a keyboard connects</string>
+    <string name="mode_off">No auto-switching</string>
 
-    <string name="status_service_on">Служба включена</string>
-    <string name="status_service_off">Служба выключена</string>
-    <string name="action_enable_service">Включить службу</string>
-    <string name="dialog_title">Служба специальных возможностей</string>
-    <string name="dialog_message">Служба нужна только для смены клавиатуры при подключении и отключении физической клавиатуры. Содержимое экрана она не читает и никуда не отправляет данные.</string>
-    <string name="dialog_go">Перейти в настройки</string>
-    <string name="dialog_cancel">Отмена</string>
+    <string name="status_service_on">Service is on</string>
+    <string name="status_service_off">Service is off</string>
+    <string name="action_enable_service">Turn on the service</string>
+    <string name="dialog_title">Accessibility service</string>
+    <string name="dialog_message">Caps IME uses an Android accessibility service to change your default keyboard: when a keyboard you selected is connected, it switches to Caps IME; when it is disconnected, it switches back to the keyboard you used before. The service learns when keyboards connect or disconnect, their names and Android device identifiers. It does not read screen content or what you type. The app stores on the device the names of keyboards it has seen, the ones you selected and your previous keyboard, and sends nothing anywhere: it has no internet permission.</string>
+    <string name="dialog_go">I agree</string>
+    <string name="dialog_cancel">Not now</string>
 
-    <string name="status_permissions_ok">Все разрешения выданы</string>
-    <string name="status_missing">Не выдано: %s</string>
-    <string name="permission_notifications">уведомления</string>
-    <string name="permission_nearby">устройства поблизости (нужно только для Bluetooth-клавиатур)</string>
-    <string name="permission_overlay">поверх других приложений (выбор клавиатуры откроется сразу, без нажатия на уведомление)</string>
-    <string name="action_grant">Выдать разрешения</string>
+    <string name="status_permissions_ok">All permissions granted</string>
+    <string name="status_missing">Not granted: %s</string>
+    <string name="permission_notifications">notifications</string>
+    <string name="permission_nearby">nearby devices (needed only for Bluetooth keyboards)</string>
+    <string name="permission_overlay">display over other apps (the keyboard picker opens at once, without tapping the notification)</string>
+    <string name="action_grant">Grant permissions</string>
 
-    <string name="status_off">Клавиатуры переключаете вы сами</string>
+    <string name="status_off">You switch keyboards yourself</string>
 
-    <string name="action_system_settings">Системные настройки клавиатур</string>
+    <string name="status_caps_disabled">Caps IME is turned off in the system settings</string>
+
+    <string name="devices_title">Devices</string>
+    <string name="devices_auto">Switch automatically</string>
+    <string name="device_connected">connected</string>
+    <string name="device_disconnected">not connected</string>
+    <string name="device_paired">paired, not connected yet</string>
+    <string name="device_paired_hint">Turn the keyboard on once</string>
+    <string name="devices_need_nearby">To show paired Bluetooth keyboards, the \"Nearby devices\" permission is needed</string>
+    <string name="devices_grant_nearby">Grant permission</string>
+
+    <string name="action_system_settings">System keyboard settings</string>
+    <string name="wizard_open">Setup wizard</string>
+    <string name="privacy_policy">Privacy policy</string>
+
+    <!-- Names of layout variants: language (variant). Language names stay in their own language. -->
+    <string name="subtype_en_us" translatable="false">English (US)</string>
+    <string name="subtype_en_us_intl" translatable="false">English (US International)</string>
+    <string name="subtype_en_gb" translatable="false">English (UK)</string>
+    <string name="subtype_en_us_dvorak" translatable="false">English (Dvorak)</string>
+    <string name="subtype_en_us_colemak" translatable="false">English (Colemak)</string>
+    <string name="subtype_ru" translatable="false">Русский (ЙЦУКЕН)</string>
+    <string name="subtype_ru_typewriter">Русский (Typewriter)</string>
+    <string name="subtype_ru_phonetic">Русский (Phonetic)</string>
+    <string name="subtype_es_es" translatable="false">Español (España)</string>
+    <string name="subtype_es_419" translatable="false">Español (Latinoamérica)</string>
+    <string name="subtype_de" translatable="false">Deutsch (QWERTZ)</string>
+    <string name="subtype_fr" translatable="false">Français (AZERTY)</string>
+
+    <!-- Labels in the system list of physical keyboard layouts. -->
+    <string name="layout_en_us" translatable="false">Caps IME English (US)</string>
+    <string name="layout_en_us_intl" translatable="false">Caps IME English (US International)</string>
+    <string name="layout_en_gb" translatable="false">Caps IME English (UK)</string>
+    <string name="layout_en_us_dvorak" translatable="false">Caps IME English (Dvorak)</string>
+    <string name="layout_en_us_colemak" translatable="false">Caps IME English (Colemak)</string>
+    <string name="layout_ru" translatable="false">Caps IME Русский (ЙЦУКЕН)</string>
+    <string name="layout_ru_typewriter">Caps IME Русский (Typewriter)</string>
+    <string name="layout_ru_phonetic">Caps IME Русский (Phonetic)</string>
+    <string name="layout_es_es" translatable="false">Caps IME Español (España)</string>
+    <string name="layout_es_419" translatable="false">Caps IME Español (Latinoamérica)</string>
+    <string name="layout_de" translatable="false">Caps IME Deutsch (QWERTZ)</string>
+    <string name="layout_fr" translatable="false">Caps IME Français (AZERTY)</string>
+
+    <!-- Names of languages and variants in the languages screen dialogs. -->
+    <string name="lang_en" translatable="false">English</string>
+    <string name="lang_ru" translatable="false">Русский</string>
+    <string name="lang_es" translatable="false">Español</string>
+    <string name="lang_de" translatable="false">Deutsch</string>
+    <string name="lang_fr" translatable="false">Français</string>
+    <string name="variant_en_us">US</string>
+    <string name="variant_en_us_intl">US International</string>
+    <string name="variant_en_gb">UK</string>
+    <string name="variant_en_us_dvorak" translatable="false">Dvorak</string>
+    <string name="variant_en_us_colemak" translatable="false">Colemak</string>
+    <string name="variant_ru" translatable="false">ЙЦУКЕН</string>
+    <string name="variant_ru_typewriter">Typewriter</string>
+    <string name="variant_ru_phonetic">Phonetic</string>
+    <string name="variant_es_es">Spain</string>
+    <string name="variant_es_419">Latin America</string>
+    <string name="variant_de" translatable="false">QWERTZ</string>
+    <string name="variant_fr" translatable="false">AZERTY</string>
+
+    <string name="languages_title">Languages: %s</string>
+    <string name="languages_hint">Touch and hold a row to drag it. Caps Lock goes through the list from top to bottom.</string>
+    <string name="languages_default">Default</string>
+    <string name="languages_remove">Remove</string>
+    <string name="languages_add">Add a language</string>
+    <string name="languages_pick_language">Language</string>
+    <string name="languages_pick_variant">Variant</string>
+    <string name="action_languages">Languages</string>
+
+    <string name="indicator_switch">Show the current language</string>
+
+    <string name="hotkeys_title">Hotkeys</string>
+    <string name="hotkeys_add">Add</string>
+    <string name="hotkeys_remove">Remove</string>
+    <string name="hotkeys_none">No hotkeys: no key switches the language</string>
+    <string name="hotkeys_shift_caps">Shift+Caps Lock keeps the original Caps Lock function</string>
+    <string name="action_next">Next variant</string>
+    <string name="action_prev">Previous variant</string>
+    <string name="action_variant">Variant: %s</string>
+    <string name="bind_row" translatable="false">%1$s — %2$s</string>
+
+    <string name="key_left">Left %s</string>
+    <string name="key_right">Right %s</string>
+    <string name="key_globe">Globe</string>
+    <string name="key_unknown">Key, scancode %d</string>
+
+    <string name="recorder_title">New hotkey</string>
+    <string name="recorder_prompt">Press a key or a combination</string>
+    <string name="recorder_hint">A key that the system does not pass to apps cannot be recorded: this screen will not see it.</string>
+    <string name="recorder_action">Action: %s</string>
+    <string name="recorder_save">Save</string>
+    <string name="recorder_retry">Try again</string>
+    <string name="recorder_cancel">Cancel</string>
+    <string name="recorder_occupied">This combination is already assigned: \"%s\". Saving replaces the previous hotkey.</string>
+    <string name="sc_open">Shortcut rules</string>
+    <string name="sc_title">Shortcut rules</string>
+    <string name="sc_add">Add a rule</string>
+    <string name="sc_none">No rules</string>
+    <string name="sc_all_apps">All apps</string>
+    <string name="sc_edit_title">Rule</string>
+    <string name="sc_app">App: %s</string>
+    <string name="sc_source">Shortcut: %s</string>
+    <string name="sc_target">Keys: %s</string>
+    <string name="sc_source_title">Record the shortcut</string>
+    <string name="sc_target_title">Record the keys</string>
+    <string name="sc_done">Done</string>
+    <string name="sc_save_anyway">Save</string>
+    <string name="sc_shadowed">This shortcut is assigned to a language hotkey: the hotkey fires first, the rule will not.</string>
+    <string name="sc_action_send">Send keys</string>
+    <string name="sc_action_cut">Cut</string>
+    <string name="sc_action_copy">Copy</string>
+    <string name="sc_action_paste">Paste</string>
+    <string name="sc_action_paste_typed">Paste as typed text</string>
+    <string name="sc_action_skip">Do not apply the general rule</string>
+    <string name="conflict_system">Taken by the system: shortcuts with Win, Globe and Alt+Tab are usually handled by Android.</string>
+    <string name="conflict_caps_original">Shift+Caps Lock turns Caps Lock on (the \"original Caps Lock function\" setting).</string>
+    <string name="conflict_app_ctrl_letter">Ctrl+letter: copy, paste and tabs in apps, and control characters in a terminal.</string>
+    <string name="conflict_browser_tabs">Ctrl+Tab and Ctrl+1…9 switch browser tabs.</string>
+    <string name="conflict_space_combo">Ctrl+Space and Shift+Space: autocomplete, emacs set-mark, scrolling in a browser.</string>
+    <string name="conflict_alt_letter">Alt+letter: emacs Meta shortcuts; Alt+X/C/V are used for the Caps IME clipboard.</string>
+    <string name="conflict_function_key">F1–F12 are used by apps.</string>
+    <string name="conflict_typing">A regular typing key: the hotkey would stop it from typing.</string>
+
+    <string name="wizard_progress">Step %1$d of %2$d</string>
+    <string name="wizard_back">Back</string>
+    <string name="wizard_next">Next</string>
+    <string name="wizard_skip">Skip</string>
+    <string name="wizard_finish">Done</string>
+    <string name="wizard_input_title">Turn on the input method</string>
+    <string name="wizard_input_body">Caps IME is a keyboard for hardware keyboards. Turn it on in the system settings, in the list of keyboards.</string>
+    <string name="wizard_no_internet">Caps IME has no internet access.</string>
+    <string name="wizard_open_ime_settings">Open keyboard settings</string>
+    <string name="wizard_caps_on">Caps IME is turned on</string>
+    <string name="wizard_caps_off">Caps IME is turned off</string>
+    <string name="wizard_layouts_title">Languages and layouts</string>
+    <string name="wizard_layouts_body">Choose the languages and layouts for each hardware keyboard you use.</string>
+    <string name="wizard_pick_languages">Languages: %s</string>
+    <string name="wizard_connect_keyboard">Connect a hardware keyboard to set up its languages. You can skip this step and do it later.</string>
+    <string name="wizard_hotkeys_title">Switching languages</string>
+    <string name="wizard_hotkeys_body">By default Caps Lock switches to the next language. You can record another key or combination.</string>
+    <string name="wizard_add_hotkey">Record a hotkey</string>
+    <string name="wizard_check_title">Check</string>
+    <string name="wizard_check_body">Type in the field below, then press your language switch key.</string>
+    <string name="wizard_check_hint">Type here</string>
+    <string name="wizard_caps_current">Caps IME is the current keyboard</string>
+    <string name="wizard_caps_not_current">Another keyboard is current</string>
+    <string name="wizard_choose_keyboard">Choose keyboard</string>
+    <string name="wizard_check_need_keyboard">Connect a hardware keyboard to type.</string>
 </resources>

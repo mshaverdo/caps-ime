@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_description">Cambia el teclado predeterminado cuando se conecta o desconecta un teclado que elegiste. No lee la pantalla ni lo que escribes.</string>
+
+    <string name="notification_channel">Conexión del teclado</string>
+    <string name="notification_title">Teclado conectado</string>
+    <string name="notification_text">Toca para elegir Caps IME</string>
+
+    <string name="mode_accessibility">Cambio automático mediante accesibilidad</string>
+    <string name="mode_notify">Notificación al conectar un teclado</string>
+    <string name="mode_off">Sin cambio automático</string>
+
+    <string name="status_service_on">El servicio está activado</string>
+    <string name="status_service_off">El servicio está desactivado</string>
+    <string name="action_enable_service">Activar el servicio</string>
+    <string name="dialog_title">Servicio de accesibilidad</string>
+    <string name="dialog_message">Caps IME usa un servicio de accesibilidad de Android para cambiar tu teclado predeterminado: cuando se conecta un teclado que elegiste, cambia a Caps IME; cuando se desconecta, vuelve al teclado que usabas antes. El servicio detecta cuándo se conectan o desconectan los teclados, sus nombres y los identificadores de dispositivo de Android. No lee el contenido de la pantalla ni lo que escribes. La aplicación guarda en el dispositivo los nombres de los teclados que ha visto, los que elegiste y tu teclado anterior, y no envía nada a ninguna parte: no tiene permiso de acceso a Internet.</string>
+    <string name="dialog_go">Acepto</string>
+    <string name="dialog_cancel">Ahora no</string>
+
+    <string name="status_permissions_ok">Todos los permisos concedidos</string>
+    <string name="status_missing">Sin conceder: %s</string>
+    <string name="permission_notifications">notificaciones</string>
+    <string name="permission_nearby">dispositivos cercanos (solo para teclados Bluetooth)</string>
+    <string name="permission_overlay">mostrar sobre otras apps (el selector de teclado se abre al instante, sin tocar la notificación)</string>
+    <string name="action_grant">Conceder permisos</string>
+
+    <string name="status_off">Cambias de teclado tú mismo</string>
+
+    <string name="status_caps_disabled">Caps IME está desactivado en los ajustes del sistema</string>
+
+    <string name="devices_title">Dispositivos</string>
+    <string name="devices_auto">Activar automáticamente</string>
+    <string name="device_connected">conectado</string>
+    <string name="device_disconnected">no conectado</string>
+    <string name="device_paired">vinculado, aún sin conectar</string>
+    <string name="device_paired_hint">Enciende el teclado una vez</string>
+    <string name="devices_need_nearby">Para mostrar los teclados Bluetooth vinculados hace falta el permiso «Dispositivos cercanos»</string>
+    <string name="devices_grant_nearby">Conceder permiso</string>
+
+    <string name="action_system_settings">Ajustes de teclado del sistema</string>
+    <string name="wizard_open">Asistente de configuración</string>
+    <string name="privacy_policy">Política de privacidad</string>
+
+    <string name="subtype_ru_typewriter">Русский (máquina de escribir)</string>
+    <string name="subtype_ru_phonetic">Русский (fonética)</string>
+    <string name="layout_ru_typewriter">Caps IME Русский (máquina de escribir)</string>
+    <string name="layout_ru_phonetic">Caps IME Русский (fonética)</string>
+
+    <string name="variant_en_us">EE. UU.</string>
+    <string name="variant_en_us_intl">EE. UU. internacional</string>
+    <string name="variant_en_gb">Reino Unido</string>
+    <string name="variant_ru_typewriter">máquina de escribir</string>
+    <string name="variant_ru_phonetic">fonética</string>
+    <string name="variant_es_es">España</string>
+    <string name="variant_es_419">Latinoamérica</string>
+
+    <string name="languages_title">Idiomas: %s</string>
+    <string name="languages_hint">Mantén pulsada una fila para arrastrarla. Caps Lock recorre la lista de arriba abajo.</string>
+    <string name="languages_default">Predeterminado</string>
+    <string name="languages_remove">Quitar</string>
+    <string name="languages_add">Añadir un idioma</string>
+    <string name="languages_pick_language">Idioma</string>
+    <string name="languages_pick_variant">Variante</string>
+    <string name="action_languages">Idiomas</string>
+
+    <string name="indicator_switch">Mostrar el idioma actual</string>
+
+    <string name="hotkeys_title">Atajos de teclado</string>
+    <string name="hotkeys_add">Añadir</string>
+    <string name="hotkeys_remove">Quitar</string>
+    <string name="hotkeys_none">Sin atajos: ninguna tecla cambia el idioma</string>
+    <string name="hotkeys_shift_caps">Mayús+Caps Lock conserva la función original de Caps Lock</string>
+    <string name="action_next">Variante siguiente</string>
+    <string name="action_prev">Variante anterior</string>
+    <string name="action_variant">Variante: %s</string>
+
+    <string name="key_left">%s izquierdo</string>
+    <string name="key_right">%s derecho</string>
+    <string name="key_globe">Globo</string>
+    <string name="key_unknown">Tecla, scancode %d</string>
+
+    <string name="recorder_title">Atajo nuevo</string>
+    <string name="recorder_prompt">Pulsa una tecla o una combinación</string>
+    <string name="recorder_hint">No se puede grabar una tecla que el sistema no entrega a las aplicaciones: esta pantalla no la verá.</string>
+    <string name="recorder_action">Acción: %s</string>
+    <string name="recorder_save">Guardar</string>
+    <string name="recorder_retry">Reintentar</string>
+    <string name="recorder_cancel">Cancelar</string>
+    <string name="recorder_occupied">La combinación ya está asignada: «%s». Al guardar se sustituye el atajo anterior.</string>
+    <string name="sc_open">Reglas de atajos</string>
+    <string name="sc_title">Reglas de atajos</string>
+    <string name="sc_add">Añadir una regla</string>
+    <string name="sc_none">Sin reglas</string>
+    <string name="sc_all_apps">Todas las aplicaciones</string>
+    <string name="sc_edit_title">Regla</string>
+    <string name="sc_app">Aplicación: %s</string>
+    <string name="sc_source">Atajo: %s</string>
+    <string name="sc_target">Teclas: %s</string>
+    <string name="sc_source_title">Grabar el atajo</string>
+    <string name="sc_target_title">Grabar las teclas</string>
+    <string name="sc_done">Listo</string>
+    <string name="sc_save_anyway">Guardar</string>
+    <string name="sc_shadowed">Este atajo está asignado a un atajo de idioma: el atajo de idioma actúa primero y la regla no se aplicará.</string>
+    <string name="sc_action_send">Enviar teclas</string>
+    <string name="sc_action_cut">Cortar</string>
+    <string name="sc_action_copy">Copiar</string>
+    <string name="sc_action_paste">Pegar</string>
+    <string name="sc_action_paste_typed">Pegar como texto escrito</string>
+    <string name="sc_action_skip">No aplicar la regla general</string>
+    <string name="conflict_system">Reservado por el sistema: Android suele gestionar los atajos con Win, Globo y Alt+Tab.</string>
+    <string name="conflict_caps_original">Mayús+Caps Lock activa el bloqueo de mayúsculas (ajuste «función original de Caps Lock»).</string>
+    <string name="conflict_app_ctrl_letter">Ctrl+letra: copiar, pegar y pestañas en las aplicaciones, y caracteres de control en un terminal.</string>
+    <string name="conflict_browser_tabs">Ctrl+Tab y Ctrl+1…9 cambian de pestaña en el navegador.</string>
+    <string name="conflict_space_combo">Ctrl+Espacio y Mayús+Espacio: autocompletar, set-mark de emacs, desplazamiento en el navegador.</string>
+    <string name="conflict_alt_letter">Alt+letra: atajos Meta de emacs; Alt+X/C/V los usa el portapapeles de Caps IME.</string>
+    <string name="conflict_function_key">Las aplicaciones usan F1–F12.</string>
+    <string name="conflict_typing">Una tecla normal de escritura: el atajo impediría escribir con ella.</string>
+
+    <string name="wizard_progress">Paso %1$d de %2$d</string>
+    <string name="wizard_back">Atrás</string>
+    <string name="wizard_next">Siguiente</string>
+    <string name="wizard_skip">Omitir</string>
+    <string name="wizard_finish">Listo</string>
+    <string name="wizard_input_title">Activa el método de entrada</string>
+    <string name="wizard_input_body">Caps IME es un teclado para teclados físicos. Actívalo en los ajustes del sistema, en la lista de teclados.</string>
+    <string name="wizard_no_internet">Caps IME no tiene acceso a Internet.</string>
+    <string name="wizard_open_ime_settings">Abrir ajustes de teclado</string>
+    <string name="wizard_caps_on">Caps IME está activado</string>
+    <string name="wizard_caps_off">Caps IME está desactivado</string>
+    <string name="wizard_layouts_title">Idiomas y distribuciones</string>
+    <string name="wizard_layouts_body">Elige los idiomas y las distribuciones de cada teclado físico que uses.</string>
+    <string name="wizard_pick_languages">Idiomas: %s</string>
+    <string name="wizard_connect_keyboard">Conecta un teclado físico para configurar sus idiomas. Puedes omitir este paso y hacerlo más tarde.</string>
+    <string name="wizard_hotkeys_title">Cambio de idioma</string>
+    <string name="wizard_hotkeys_body">De forma predeterminada, Caps Lock cambia al idioma siguiente. Puedes grabar otra tecla o combinación.</string>
+    <string name="wizard_add_hotkey">Grabar un atajo</string>
+    <string name="wizard_check_title">Comprobación</string>
+    <string name="wizard_check_body">Escribe en el campo de abajo y luego pulsa tu tecla de cambio de idioma.</string>
+    <string name="wizard_check_hint">Escribe aquí</string>
+    <string name="wizard_caps_current">Caps IME es el teclado actual</string>
+    <string name="wizard_caps_not_current">El teclado actual es otro</string>
+    <string name="wizard_choose_keyboard">Elegir teclado</string>
+    <string name="wizard_check_need_keyboard">Conecta un teclado físico para escribir.</string>
+</resources>

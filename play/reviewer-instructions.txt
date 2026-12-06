@@ -1,0 +1,3 @@
+Caps IME is a keyboard for hardware (Bluetooth/USB/cover) keyboards and shows no on-screen keyboard. To test: connect a hardware keyboard, open Caps IME, complete the setup wizard, type in the test field and press the language-switch key you recorded (Caps Lock by default).
+
+The accessibility service is optional and off by default. To see it: open the app, choose "Auto-switch using accessibility", tap "Turn on the service", read the disclosure and tap "I agree", then turn the service on in the system accessibility settings. The service only changes the default keyboard when a keyboard selected by the user connects or disconnects; it does not read screen content.
